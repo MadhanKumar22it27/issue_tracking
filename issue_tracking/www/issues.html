@@ -1,0 +1,28 @@
+<h1>Issue List</h1>
+
+{{ frappe.format('2026-03-10', {'fieldtype': 'Date'}) }}
+<br>
+{{ frappe.format_date('2019-09-08') }}
+<br>
+{{ frappe.get_url() }}
+<br>
+
+ {% set doc = frappe.get_doc('Issue', 'ISS-2026-00025') %}
+ {{ doc.issue_title }} - {{ doc.status }}
+<br>
+
+{{ frappe.get_all('Issue') }}
+<br>
+
+{{ frappe.get_list('Issue') }}
+<br>
+{{ frappe.db.get_value('Issue', 'ISS-2026-00020', 'issue_title') }}
+<br>
+{% set timezone = frappe.db.get_single_value('System Settings', 'time_zone') %}
+ {{ timezone }}
+<br>
+{% set meta = frappe.get_meta('Issue') %}
+Task has {{ meta.fields | len }} fields.
+{% if meta.get_field('status') %}
+It also has a Status field.
+{% endif %}

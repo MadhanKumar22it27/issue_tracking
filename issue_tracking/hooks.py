@@ -247,3 +247,30 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+test_string = "value"
+test_list = ["value"]
+test_dict = {
+    "key": "value"
+}
+
+doc_events = {
+    "Issue": {
+        "after_insert": "issue_tracking.search.update_index",
+        "on_update": "issue_tracking.search.update_index",
+        "on_trash": "issue_tracking.search.update_index"
+    }
+}
+
+scheduler_events = {
+    "daily": [
+        "issue_tracking.tasks.cleanup_logs"
+    ]
+}
+
+has_permission = {
+    "Event": "app.permissions.event_has_permission",
+}
+
+
+
+sqlite_search = ['issue_tracking.search.IssueSearch']
